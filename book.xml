@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <book id="b001">
+    <title>Introduction to Web Development</title>
+    <author>Jane Doe</author>
+    <price currency="USD">29.99</price>
+  </book>
+  <book id="b002">
+    <title>Advanced CSS Techniques</title>
+    <author>John Smith</author>
+    <price currency="USD">34.50</price>
+  </book>
+  <book id="b003">
+    <title>JavaScript for Beginners</title>
+    <author>Emily Zhang</author>
+    <price currency="USD">24.00</price>
+  </book>
+</catalog>

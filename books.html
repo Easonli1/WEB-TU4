@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Book Catalog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f7f7f7; }
+    h1 { color: #2c3e50 }
+    .book { background: #fff; padding: 12px; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .book h2 { margin: 0 0 6px 0; font-size: 18px }
+    .meta { color: #666; font-size: 14px }
+  </style>
+</head>
+<body>
+  <h1>Book Catalog</h1>
+  <div id="books">Loading books...</div>
+
+  <script>
+    async function loadBooks() {
+      try {
+        const res = await fetch('book.xml');
+        if (!res.ok) throw new Error('Network response was not ok');
+        const text = await res.text();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(text, 'application/xml');
+
+        // check for parsererror
+        if (xml.querySelector('parsererror')) {
+          document.getElementById('books').textContent = 'Error parsing XML';
+          console.error(xml.querySelector('parsererror').textContent);
+          return;
+        }
+
+        const bookNodes = xml.querySelectorAll('book');
+        const container = document.getElementById('books');
+        container.innerHTML = '';
+
+        bookNodes.forEach(b => {
+          const id = b.getAttribute('id');
+          const title = b.querySelector('title')?.textContent || '';
+          const author = b.querySelector('author')?.textContent || '';
+          const price = b.querySelector('price')?.textContent || '';
+
+          const div = document.createElement('div');
+          div.className = 'book';
+          div.innerHTML = `<h2>${title}</h2><div class="meta">Author: ${author} &bull; Price: ${price}</div>`;
+          container.appendChild(div);
+        });
+
+      } catch (err) {
+        document.getElementById('books').textContent = 'Failed to load books: ' + err.message;
+      }
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>

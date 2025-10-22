@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>User Profiles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #fff; }
+    h1 { color: #2c3e50 }
+    .user { background: #f7f7f7; padding: 12px; margin-bottom: 10px; border-radius: 6px; }
+    .meta { color: #444; font-size: 14px }
+    .prefs { margin-top: 8px; font-size: 13px }
+  </style>
+</head>
+<body>
+  <h1>User Profiles</h1>
+  <div id="users">Loading users...</div>
+
+  <script>
+    async function loadUsers() {
+      try {
+        const res = await fetch('userProfiles.json');
+        if (!res.ok) throw new Error('Network response was not ok');
+        const data = await res.json();
+        const container = document.getElementById('users');
+        container.innerHTML = '';
+
+        data.userProfiles.forEach(u => {
+          const div = document.createElement('div');
+          div.className = 'user';
+          div.innerHTML = `
+            <h2>${u.firstName} ${u.lastName}</h2>
+            <div class="meta">Email: ${u.email} &bull; DOB: ${u.dateOfBirth}</div>
+            <div class="meta">Address: ${u.address.street}, ${u.address.city}, ${u.address.state} ${u.address.zipCode}</div>
+            <div class="prefs">Preferences: Theme: ${u.preferences.theme}, Language: ${u.preferences.language}, Notifications: ${u.preferences.notifications}, Subscribed: ${u.preferences.subscription}</div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (err) {
+        document.getElementById('users').textContent = 'Failed to load users: ' + err.message;
+      }
+    }
+    loadUsers();
+  </script>
+</body>
+</html>

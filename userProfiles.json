@@ -1,0 +1,58 @@
+{
+  "userProfiles": [
+    {
+      "firstName": "Alice",
+      "lastName": "Wong",
+      "email": "alice.wong@example.com",
+      "dateOfBirth": "1990-05-12",
+      "address": {
+        "street": "123 Lakeview Dr",
+        "city": "Baileys Harbor",
+        "state": "WI",
+        "zipCode": "54202"
+      },
+      "preferences": {
+        "theme": "dark",
+        "language": "en",
+        "notifications": true,
+        "subscription": true
+      }
+    },
+    {
+      "firstName": "Carlos",
+      "lastName": "Diaz",
+      "email": "carlos.diaz@example.com",
+      "dateOfBirth": "1985-11-23",
+      "address": {
+        "street": "45 Harbor Rd",
+        "city": "Sturgeon Bay",
+        "state": "WI",
+        "zipCode": "54235"
+      },
+      "preferences": {
+        "theme": "light",
+        "language": "es",
+        "notifications": false,
+        "subscription": false
+      }
+    },
+    {
+      "firstName": "Fatima",
+      "lastName": "Ali",
+      "email": "fatima.ali@example.com",
+      "dateOfBirth": "1998-02-02",
+      "address": {
+        "street": "9 Pine St",
+        "city": "Green Bay",
+        "state": "WI",
+        "zipCode": "54301"
+      },
+      "preferences": {
+        "theme": "dark",
+        "language": "en",
+        "notifications": true,
+        "subscription": false
+      }
+    }
+  ]
+}
